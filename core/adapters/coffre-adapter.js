@@ -61,6 +61,20 @@
       return this._instance().listerAffectationsCreneaux(identifiantSynapses);
     }
 
+    // -- Personnels (enseignants, AESH, ...) — mêmes garanties que les
+    // élèves : listerPersonnels() ne renvoie jamais de nom, seul
+    // getPersonnel() le fait (réservé aux écrans du Coffre, jamais
+    // transmis au DataManager public ni au planning). -------------------
+
+    listerPersonnels() {
+      return this._instance().listerPersonnels();
+    }
+
+    /** Fiche complète, avec nom — à ne consommer que côté coffre.html. */
+    getPersonnel(identifiantPersonnel) {
+      return this._instance().getPersonnel(identifiantPersonnel);
+    }
+
     // -- Domaines nominatifs encore en localStorage (voir en-tête) --------
     affectationsEleves() {
       return this._local.lire(this.cles.affectationsEleves, {});
