@@ -33,7 +33,8 @@
 
   const DOMAINES_PROTEGES = new Set([
     "eleves", "eleve", "besoins", "objectifsIndividuels", "adaptations",
-    "planningEleve", "affectationsEleves", "exclusionsCreneau"
+    "planningEleve", "affectationsEleves", "exclusionsCreneau",
+    "personnels", "personnel"
   ]);
 
   class DataManager {
@@ -126,6 +127,16 @@
 
     _getProtege_exclusionsCreneau() {
       return this.coffre.exclusionsCreneau();
+    }
+
+    /** Vue publique des personnels — jamais de nom (voir Coffre.listerPersonnels). */
+    _getProtege_personnels() {
+      return this.coffre.listerPersonnels().map(M.Personnel.depuisCoffre);
+    }
+
+    /** Fiche complète (avec nom) d'un seul personnel — usage coffre.html uniquement. */
+    _getProtege_personnel(identifiantPersonnel) {
+      return this.coffre.getPersonnel(identifiantPersonnel);
     }
 
     // ------------------------------------------------------------------
